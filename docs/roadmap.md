@@ -112,7 +112,7 @@ Metrics: `http_requests_total{method,route,status}`, `http_request_duration_seco
 Status legend: `[ ]` todo, `[~]` in progress, `[x]` PR opened (the next slice waits for its merge). The orchestrator updates this list in the slice's own branch.
 
 1. [x] `chore/foundation` — commit agent files and docs; add `dedoc/scramble`, `promphp/prometheus_client_php`, `larastan/larastan`; `phpstan.neon`, `pint.json`; `config/algourmand.php`; `/api/v1` routing skeleton; users table with UUID id and `username` (edit the stock migration, nothing is deployed), UUID morphs for `personal_access_tokens`, drop the sessions table; `JsonResource::withoutWrapping()`, strict models, `SetLocale` middleware; real README. *Agents: backend-scaffolder, quality-gate, code-reviewer.*
-2. [ ] `build/docker` — FrankenPHP multi-stage Dockerfile (pdo_pgsql, redis, opcache, pcntl), `compose.yaml` (app, worker, scheduler, postgres, redis, mailpit), `.env.example` for Postgres/Redis, Makefile shortcuts. *devops-engineer.*
+2. [x] `build/docker` — FrankenPHP multi-stage Dockerfile (pdo_pgsql, redis, opcache, pcntl), `compose.yaml` (app, worker, scheduler, postgres, redis, mailpit), `.env.example` for Postgres/Redis, Makefile shortcuts. *devops-engineer.*
 3. [ ] `ci/github-actions` — Pint, Larastan, PHPUnit on SQLite and PostgreSQL + Redis services, Docker build. *devops-engineer.*
 4. [ ] `feat/auth` — register, login, logout, logout-all, current user, token expiry + pruning, rate limiters. Register, login, logout, current user and the two rate limiters already exist (PR #1): this slice moves them to the Action / `Requests/Auth` layout and adds what is missing. *security-engineer (fable), reviewer on fable.*
 5. [ ] `feat/account-management` — email verification, password reset, account deletion. *security-engineer (fable), reviewer on fable.*
@@ -122,7 +122,7 @@ Status legend: `[ ]` todo, `[~]` in progress, `[x]` PR opened (the next slice wa
 9. [ ] `feat/weekly-plan` — filter, generator, endpoints, policy. *feature-developer.*
 10. [ ] `feat/shopping-list`. *feature-developer.*
 11. [ ] `feat/observability` — metrics middleware and registry, `/metrics`, Prometheus + Grafana in compose with a provisioned dashboard, JSON logs to stderr. *devops-engineer + security-engineer review of `/metrics` exposure.*
-12. [ ] `feat/kubernetes` — Kustomize base (api Deployment + Service + HPA + PDB, worker Deployment, scheduler CronJob, migration Job, ConfigMap, Secret template, Ingress, Postgres and Redis StatefulSets, Prometheus, Grafana) and `local` (kind) / `production` overlays; validated with `kubectl kustomize` and a kind smoke test. *devops-engineer.*
+12. [ ] `feat/kubernetes` — Kustomize base (api Deployment + Service + HPA + PDB, worker Deployment, scheduler CronJob, migration Job, ConfigMap, Secret template, Ingress, Postgres and Redis StatefulSets, Prometheus, Grafana) and `local` (kind) / `production` overlays; validated with `kubectl kustomize` and a kind smoke test. Carry-overs from `build/docker`: `trustProxies` in `bootstrap/app.php` so throttles key on the client IP behind the Ingress, `emptyDir` on `storage` and `bootstrap/cache` for a read-only root filesystem (the entrypoint runs `optimize` at start), migrations as a Job (the image never migrates). *devops-engineer.*
 
 Every feature slice ends with: quality-gate green → code-reviewer findings fixed → api-documenter (OpenAPI export + Google Doc) → commits → push → PR → stop for the product owner's review.
 

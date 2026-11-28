@@ -1,0 +1,11 @@
+{
+	admin off
+	auto_https off
+	frankenphp
+}
+
+{$SERVER_NAME::8000} {
+	root * /app/public
+	encode zstd br gzip
+	php_server
+}
