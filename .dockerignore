@@ -1,0 +1,52 @@
+# VCS, secrets and local environment files
+.git
+.github
+.env
+.env.*
+auth.json
+
+# Dependencies are installed inside the image (prod) or in a volume (dev)
+vendor
+node_modules
+
+# Runtime state: the Dockerfile recreates the storage tree
+storage
+bootstrap/cache/*.php
+database/*.sqlite*
+*.log
+
+# Tests, docs and tooling: the dev container gets them from the bind mount
+tests
+docs
+phpunit.xml
+phpstan.neon
+pint.json
+.phpunit.cache
+.phpunit.result.cache
+README.md
+AGENTS.md
+CLAUDE.md
+boost.json
+.mcp.json
+opencode.json
+.editorconfig
+.gitattributes
+.gitignore
+
+# Editors and agents
+.agents
+.claude
+.codex
+.cursor
+.idea
+.nova
+.vscode
+.zed
+.phpactor.json
+_ide_helper.php
+
+# Container tooling itself
+Dockerfile
+.dockerignore
+compose.yaml
+Makefile
